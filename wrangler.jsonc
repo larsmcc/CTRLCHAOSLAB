@@ -1,0 +1,9 @@
+{
+  // Tells Cloudflare how to publish the CTRLCHAOS LAB site from GitHub.
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "curly-hall-0210",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./public/"
+  }
+}
