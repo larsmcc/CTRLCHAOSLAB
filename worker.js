@@ -9,7 +9,15 @@ export default {
       request.method === "POST" &&
       (url.pathname === "/" || url.pathname === "/api/contact");
 
-    if (!isForm) return env.ASSETS.fetch(request);
+    if (!isForm) {
+      // The page asks for images/<file>, but the image files sit at the top of the repo.
+      if (url.pathname.startsWith("/images/")) {
+        const fixed = new URL(request.url);
+        fixed.pathname = url.pathname.slice("/images".length);
+        return env.ASSETS.fetch(new Request(fixed.toString(), request));
+      }
+      return env.ASSETS.fetch(request);
+    }
 
     let data;
     try {
