@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E3E1DA">
+<title>Websites for Local Businesses | Controlled Chaos Consulting</title>
+<meta name="description" content="Simple, fast websites for local businesses. I build it, host it and keep it updated. No tech headaches.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232338FF'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Impact,sans-serif' text-anchor='middle' fill='white'%3ECC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Special+Elite&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#E3E1DA; --ink:#0E0E0E; --blue:#2338FF; --tape:#FFE14D; --muted:#3A3A36;
+  --display:Anton,Impact,"Arial Narrow",sans-serif;
+  --marker:"Permanent Marker","Comic Sans MS",cursive;
+  --type:"Special Elite","Courier New",monospace;
+  --body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(rgba(14,14,14,.09) 1px,transparent 1.3px);background-size:6px 6px;color:var(--ink);font-family:var(--body);line-height:1.5;overflow-x:hidden}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:20px var(--pad)}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:clamp(24px,4vw,34px);line-height:1;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.mark .tag{display:inline-block;background:var(--blue);color:#fff;font-size:.6em;padding:6px 10px;transform:rotate(-3deg)}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--type);font-size:17px}
+
+/* shared */
+section{padding:64px var(--pad)}
+.inner{max-width:1200px;margin:0 auto}
+.eyebrow{font-family:var(--type);font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--blue)}
+h2.big{margin:8px 0 18px;max-width:1000px;font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,88px);line-height:1;text-transform:uppercase}
+.hl{background:var(--tape);padding:0 10px}
+.sub{max-width:620px;margin-bottom:48px;font-family:var(--type);font-size:17px;line-height:1.55}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);font-family:var(--display);font-size:26px;letter-spacing:1px;text-transform:uppercase;padding:14px 30px;min-height:56px;cursor:pointer;text-decoration:none}
+.btn:hover{color:#fff;transform:translate(-1px,-1px);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.7;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink)}
+.hint{display:inline-block;font-family:var(--marker);font-size:clamp(20px,2.4vw,28px);color:var(--blue);transform:rotate(-3deg)}
+
+/* hero */
+.hero{padding:24px var(--pad) 70px}
+.stamp{display:inline-block;border:4px solid var(--blue);color:var(--blue);background:var(--paper);font-family:var(--display);font-size:clamp(20px,3vw,30px);line-height:1;text-transform:uppercase;padding:8px 16px;transform:rotate(-6deg)}
+h1{margin-top:26px;font-weight:400;display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px}
+.p1{display:inline-block;background:#fff;border:3px solid var(--ink);padding:2px 22px;font-family:var(--display);font-size:clamp(44px,8.4vw,100px);line-height:1.1;text-transform:uppercase;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg)}
+.p2{display:inline-block;font-family:var(--marker);font-size:clamp(64px,11vw,140px);line-height:1.05;color:var(--blue);transform:rotate(3deg)}
+.lede{max-width:640px;margin-top:34px;font-family:var(--type);font-size:clamp(16px,1.6vw,19px);line-height:1.55}
+.hero-btns{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin-top:30px}
+
+/* problem scraps */
+.scraps{display:flex;flex-wrap:wrap;gap:40px 28px}
+.scrap{position:relative;width:min(270px,100%);padding:26px 22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.scrap::before{content:"";position:absolute;top:-16px;left:90px;width:90px;height:28px;background:var(--tape-c,rgba(255,225,77,.92));transform:rotate(-3deg)}
+.scrap:nth-child(1){background:#fff;transform:rotate(-1.5deg)}
+.scrap:nth-child(2){background:var(--tape);--tape-c:rgba(255,255,255,.8);transform:rotate(1deg)}
+.scrap:nth-child(3){background:var(--blue);color:#fff;transform:rotate(-.5deg)}
+.scrap:nth-child(4){background:var(--ink);color:#fff;transform:rotate(1.5deg)}
+.lb{font-family:var(--type);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.de{margin-top:10px;font-family:var(--type);font-size:16px;line-height:1.5}
+
+/* pricing */
+.pricing{background:var(--ink);color:var(--paper)}
+.pricing .eyebrow{color:var(--tape)}
+.pricing h2.big{color:#fff}
+.plans{display:flex;flex-wrap:wrap;gap:44px 32px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;width:min(360px,100%);padding:34px 28px 30px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--blue)}
+.plan::before{content:"";position:absolute;top:-16px;left:50%;margin-left:-45px;width:90px;height:28px;background:rgba(255,225,77,.92)}
+.plan.hot{background:var(--tape);box-shadow:8px 8px 0 #fff;background-image:repeating-linear-gradient(transparent 0 25px,rgba(14,14,14,.12) 25px 26px)}
+.plan.hot::before{background:rgba(255,255,255,.85)}
+.plan .flag{position:absolute;top:-20px;right:-12px;background:var(--blue);color:#fff;font-family:var(--type);font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;transform:rotate(4deg)}
+.plan h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,44px);line-height:1;text-transform:uppercase}
+.plan .for{margin-top:8px;font-family:var(--type);font-size:15px}
+.amount{margin-top:20px;font-family:var(--display);font-size:64px;line-height:1}
+.amount small{font-size:26px}
+.per{font-family:var(--type);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.plan ul{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:9px;font-family:var(--type);font-size:15px;line-height:1.4}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;font-family:var(--body);font-weight:700;color:var(--blue)}
+.plan .btn{margin-top:auto;text-align:center;font-size:22px;padding:12px 20px}
+.lowcash{margin-top:52px;width:fit-content;max-width:720px;padding:14px 20px;background:var(--tape);color:var(--ink);border:3px solid var(--ink);transform:rotate(-.8deg);font-family:var(--type);font-size:17px;line-height:1.45}
+.lowcash strong{font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.5px}
+
+/* steps */
+.steps{display:flex;flex-wrap:wrap;gap:36px 28px}
+.step{width:min(270px,100%);padding:24px 22px;background:#fff;border:3px dashed var(--ink)}
+.step .n{font-family:var(--marker);font-size:44px;line-height:1;color:var(--blue)}
+.step h3{margin-top:10px;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase}
+.step p{margin-top:8px;font-family:var(--type);font-size:16px;line-height:1.5}
+
+/* faq */
+.faq-list{max-width:860px}
+details{border-bottom:3px solid var(--ink);padding:20px 0}
+details:first-child{border-top:3px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.1;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--marker);font-size:34px;color:var(--blue);line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;max-width:680px;font-family:var(--type);font-size:17px;line-height:1.55}
+
+/* quote form */
+.coupon{position:relative;max-width:1232px;margin:0 auto;padding:52px 48px 48px;background:#fff;border:4px dashed var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:start}
+.coupon .clip{position:absolute;top:-24px;left:44px;background:var(--blue);color:#fff;font-family:var(--type);font-size:15px;letter-spacing:3px;text-transform:uppercase;padding:6px 14px;transform:rotate(-2deg)}
+.coupon h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,76px);line-height:.98;text-transform:uppercase}
+.coupon .csub{margin-top:22px;max-width:440px;font-family:var(--type);font-size:17px;line-height:1.5}
+.direct{margin-top:34px;display:grid;gap:16px}
+.direct .or{font-family:var(--marker);font-size:26px;color:var(--blue)}
+.direct .big{display:block;font-family:var(--display);font-size:clamp(22px,3vw,28px);line-height:1.15;text-decoration:none;overflow-wrap:anywhere}
+form{display:grid;gap:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--type);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--blue)}
+.field input,.field textarea,.field select{width:100%;background:#F3F2EE;color:var(--ink);border:3px solid var(--ink);border-radius:0;padding:13px 14px;font-family:var(--type);font-size:18px;line-height:1.4}
+.field textarea{resize:vertical}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.form-note{font-family:var(--marker);font-size:22px;line-height:1.15;color:var(--blue)}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:24px var(--pad);border-top:3px solid var(--ink)}
+.found{font-family:var(--marker);font-size:26px;color:var(--blue)}
+.copy{font-family:var(--type);font-size:14px;letter-spacing:2px;text-transform:uppercase}
+
+@media (max-width:860px){
+  .coupon{grid-template-columns:1fr;gap:36px;padding:44px 22px 30px}
+}
+@media (max-width:560px){
+  .two{grid-template-columns:1fr}
+  .top nav{gap:6px 18px;font-size:15px}
+  .scrap,.plan{transform:none !important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="/">Controlled Chaos <span class="tag">Consulting</span></a>
+  <nav aria-label="Sections">
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+    <a href="#quote">Get a quote</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="inner">
+      <span class="stamp">Websites</span>
+      <h1><span class="p1">Get found.</span> <span class="p2">finally.</span></h1>
+      <p class="lede">Simple, fast websites for local businesses. I build it, host it and keep it updated, so you can get back to the work that actually pays the bills.</p>
+      <div class="hero-btns">
+        <a class="btn" href="#quote">Get a free quote</a>
+        <a class="hint" href="#pricing" style="text-decoration:none">or see pricing ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEMS -->
+  <section>
+    <div class="inner">
+      <p class="eyebrow">sound familiar?</p>
+      <h2 class="big">You're great at what you do. <span class="hl">Google</span> doesn't know it yet.</h2>
+      <p class="sub">Most of my clients aren't "tech people." That's the point. You shouldn't have to be.</p>
+      <div class="scraps">
+        <div class="scrap"><p class="lb">Invisible</p><p class="de">People search for what you do and find your competitor instead.</p></div>
+        <div class="scrap"><p class="lb">Facebook only</p><p class="de">Your "website" is a Facebook page you haven't posted on since 2022.</p></div>
+        <div class="scrap"><p class="lb">Phone tag</p><p class="de">You answer the same questions about hours and prices all day.</p></div>
+        <div class="scrap"><p class="lb">DIY burnout</p><p class="de">You started a Wix site once. It's still "under construction."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="inner">
+      <p class="eyebrow">pricing</p>
+      <h2 class="big">No mystery quotes.</h2>
+      <p class="sub">A one-time build, then a small monthly plan so you never have to think about it again. No surprise invoices.</p>
+
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <p class="for">One great page. For when you just need to exist online.</p>
+          <p class="amount">$600</p>
+          <p class="per">one-time</p>
+          <ul>
+            <li>1 page, looks great on phones</li>
+            <li>Services, hours, map and contact info</li>
+            <li>Tap-to-call and a contact form</li>
+            <li>Connected to your Google listing</li>
+            <li>Live in about 1 week</li>
+          </ul>
+          <a class="btn ghost" href="#quote" data-pick="Starter ($600)">Start here</a>
+        </div>
+
+        <div class="plan hot">
+          <span class="flag">Most popular</span>
+          <h3>Standard</h3>
+          <p class="for">A full site that brings in customers.</p>
+          <p class="amount">$1,200</p>
+          <p class="per">one-time</p>
+          <ul>
+            <li>Up to 5 pages</li>
+            <li>Custom design to fit your business</li>
+            <li>Photo gallery or menu</li>
+            <li>Google Business Profile setup</li>
+            <li>Local search basics so people can find you</li>
+            <li>Live in about 2 weeks</li>
+          </ul>
+          <a class="btn" href="#quote" data-pick="Standard ($1,200)">Go Standard</a>
+        </div>
+
+        <div class="plan">
+          <h3>Care Plan</h3>
+          <p class="for">Hosting and upkeep, handled.</p>
+          <p class="amount">$50<small>/mo</small></p>
+          <p class="per">month-to-month</p>
+          <ul>
+            <li>Fast, secure hosting with SSL</li>
+            <li>Domain renewals handled</li>
+            <li>Backups and uptime checks</li>
+            <li>Up to 30 min of edits every month</li>
+            <li>A real person to text when you need something</li>
+          </ul>
+          <a class="btn ghost" href="#quote" data-pick="Not sure yet">Add it on</a>
+        </div>
+      </div>
+
+      <div class="lowcash"><strong>Tight on cash right now?</strong><br>Ask about the monthly option: little to nothing upfront, one flat monthly price for a 12-month term.</div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="inner">
+      <p class="eyebrow">how it works</p>
+      <h2 class="big">Four steps. You do about <span class="hl">30 minutes</span> of it.</h2>
+      <div class="steps" style="margin-top:40px">
+        <div class="step"><p class="n">01</p><h3>Quick chat</h3><p>A 15-minute call or text thread about your business and what you need.</p></div>
+        <div class="step"><p class="n">02</p><h3>Send the stuff</h3><p>Your logo, photos and info. No photos? I'll help with that.</p></div>
+        <div class="step"><p class="n">03</p><h3>Check the draft</h3><p>You see it before anyone else does. Tell me what to change.</p></div>
+        <div class="step"><p class="n">04</p><h3>Go live</h3><p>It launches on your own domain, and I handle everything from there.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="inner">
+      <p class="eyebrow">questions</p>
+      <h2 class="big" style="margin-bottom:36px">The stuff people ask.</h2>
+      <div class="faq-list">
+        <details>
+          <summary>How do I pay?</summary>
+          <p>50% to get started and 50% when your site goes live. The Care Plan is billed monthly and you can cancel anytime.</p>
+        </details>
+        <details>
+          <summary>Do I own my website?</summary>
+          <p>Yes. Your domain is registered in your name, and if you ever leave, you get your files. No hostage situations.</p>
+        </details>
+        <details>
+          <summary>Do I need the Care Plan?</summary>
+          <p>Every website needs somewhere to live, and the Care Plan is the easy way to handle that. If you'd rather host it yourself, I'll hand everything over at launch.</p>
+        </details>
+        <details>
+          <summary>What if I need a change later?</summary>
+          <p>On the Care Plan, small edits like new hours, prices or photos are included, up to 30 minutes a month. Bigger changes get a quote first, so there are never surprise charges.</p>
+        </details>
+        <details>
+          <summary>I don't have a logo or good photos.</summary>
+          <p>Totally fine. Most of my clients don't. We'll figure it out together, and I can help with simple branding too.</p>
+        </details>
+        <details>
+          <summary>Will I show up on Google?</summary>
+          <p>Every site is built with local search basics and connected to your Google Business Profile. Nobody can honestly promise you'll be #1, but you'll stop being invisible.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE FORM -->
+  <section id="quote">
+    <div class="coupon">
+      <div class="clip">Clip and send</div>
+      <div>
+        <h2>Get a free quote.</h2>
+        <p class="csub">Tell me a little about your business. I'll get back to you within 24 hours with a price and a timeline. No pressure.</p>
+        <div class="direct">
+          <p class="or">or skip the form:</p>
+          <div>
+            <p class="eyebrow">Email</p>
+            <a class="big" href="mailto:CTRLCHAOSConsulting@gmail.com">CTRLCHAOSConsulting@gmail.com</a>
+          </div>
+          <div>
+            <p class="eyebrow">Text only, please</p>
+            <a class="big" href="sms:+13853191915">385-319-1915</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="quote-form" method="POST" action="/api/contact">
+        <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="two">
+          <div class="field">
+            <label for="q-name">Your name</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="q-biz">Business name</label>
+            <input id="q-biz" name="business" type="text" autocomplete="organization" required>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="q-email">Email</label>
+            <input id="q-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="q-phone">Phone</label>
+            <input id="q-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-pkg">What are you interested in?</label>
+          <select id="q-pkg" name="package">
+            <option>Not sure yet</option>
+            <option>Starter ($600)</option>
+            <option>Standard ($1,200)</option>
+            <option>Monthly option (low upfront)</option>
+            <option>Fixing or redoing an existing site</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="q-msg">Anything else I should know?</label>
+          <textarea id="q-msg" name="notes" rows="4" placeholder="What you do, where you're located, sites you like..."></textarea>
+        </div>
+        <div class="send-row">
+          <button type="submit" class="btn" id="q-send">Send it</button>
+          <p class="form-note" id="q-note" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="found">you found the bottom.</span>
+  <a href="/">← back to the main site</a>
+  <span class="copy">Controlled Chaos Consulting &copy; 2026</span>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById("quote-form");
+  var send = document.getElementById("q-send");
+  var note = document.getElementById("q-note");
+  var pkg = document.getElementById("q-pkg");
+
+  // Clicking a plan's button pre-selects it in the form.
+  [].forEach.call(document.querySelectorAll("[data-pick]"), function (a) {
+    a.addEventListener("click", function () { pkg.value = a.getAttribute("data-pick"); });
+  });
+
+  // The site's worker emails name, email, subject and message,
+  // so the extra quote fields are folded into the message.
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var f = form.elements;
+    var message =
+      "WEBSITE QUOTE REQUEST\n\n" +
+      "Business: " + f.business.value + "\n" +
+      "Phone: " + (f.phone.value || "(not given)") + "\n" +
+      "Interested in: " + f.package.value + "\n\n" +
+      "Notes:\n" + (f.notes.value || "(none)");
+    var data = new URLSearchParams();
+    data.append("name", f.name.value);
+    data.append("email", f.email.value);
+    data.append("subject", "Website quote: " + f.business.value);
+    data.append("message", message);
+    data.append("bot-field", f["bot-field"].value);
+
+    send.disabled = true; send.textContent = "Sending...";
+    note.textContent = "";
+    fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() })
+      .then(function (r) {
+        if (!r.ok) throw new Error("status " + r.status);
+        form.reset();
+        send.textContent = "Sent";
+        note.textContent = "Got it. I'll reply within 24 hours.";
+        setTimeout(function () { send.disabled = false; send.textContent = "Send it"; }, 5000);
+      })
+      .catch(function () {
+        send.disabled = false; send.textContent = "Send it";
+        note.textContent = "That didn't go through. Please email or text me instead.";
+      });
+  });
+})();
+</script>
+</body>
+</html>
