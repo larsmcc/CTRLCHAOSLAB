@@ -79,7 +79,7 @@ body:not(.tidy) .p3{transform:rotate(-1deg)}
 .board{position:relative;max-width:1200px;margin:30px auto 20px}
 .scrap{position:relative;display:inline-block;vertical-align:top;width:min(300px,100%);min-height:310px;margin:0 12px 36px 0;padding:24px 22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
 .scrap::before,.polaroid::before{content:"";position:absolute;top:-16px;left:90px;width:90px;height:28px;background:var(--tape-c,rgba(255,225,77,.92));transform:rotate(-3deg)}
-html.js .board{height:760px;transition:height .7s var(--bounce)}
+html.js .board{height:820px;transition:height .7s var(--bounce)}
 html.js .scrap{position:absolute;left:0;top:0;margin:0;min-height:0}
 html.js.ready .scrap{transition:left .7s var(--bounce),top .7s var(--bounce),transform .7s var(--bounce)}
 .swipe,.dock,.textme,.l-short{display:none}
@@ -381,6 +381,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
         <div class="lb">Launching</div><h3 class="ti">Launch day is coming</h3><p class="de">Everything is due at once and nobody wrote the plan down.</p>
         <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">A simple launch plan: what happens when, who owns it and what to skip.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
+      <article class="scrap jit c-y" data-fx=".63" data-fy=".42" data-rot="4" data-z="9">
+        <div class="lb">Events</div><h3 class="ti">Big booth. Small results.</h3><p class="de">You paid for the show, stood there three days and came home with a stack of business cards.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">Real goals before the show, a booth people stop at and follow-up on every lead within 48 hours.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
+      </article>
       <article class="scrap jit c-y" data-fx=".29" data-fy=".51" data-rot="4" data-z="5">
         <div class="lb">Starting out</div><h3 class="ti">Where do I even start?</h3><p class="de">Brand-new business, a hundred open tabs, no first step.</p>
         <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">We list it all, pick the three things that matter this month and start there.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
@@ -418,6 +422,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     <p class="swipe" aria-hidden="true">swipe &rarr;</p>
     <div class="cards">
       <div class="card jit" style="background:#fff;transform:rotate(-1.5deg)"><h3>Launch planning</h3><p>A launch plan a small team can actually run. What to do first, what to skip, and how to get noticed.</p></div>
+      <div class="card jit" style="background:var(--ink);color:#fff;transform:rotate(.9deg)"><h3>Trade shows &amp; events</h3><p>SEMA, Overland Expo, Outdoor Retailer or the local race. Booth design, activations and lead follow-up so you get your money's worth from the show.</p></div>
       <div class="card jit" style="background:var(--tape);transform:rotate(1deg)"><h3>Starting out</h3><p>Brand-new business and not sure where to begin? We sort what matters now from what can wait.</p></div>
       <div class="card jit" style="background:var(--blue);color:#fff;transform:rotate(-.6deg)"><h3>Getting unstuck</h3><p>Something isn't working and nobody knows why. I help you find the reason and the next move.</p></div>
       <div class="card jit" style="background:var(--blue);color:#fff;transform:rotate(1.2deg)"><h3>Branding help</h3><p>Building or sharpening your brand: the message, the look and the voice, so it matches the quality of what you sell.</p></div>
@@ -592,13 +597,13 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   function layout() {
     var W = board.clientWidth;
     var phone = W < 600;
-    var cols = W >= 1180 ? 4 : (W >= 900 ? 3 : 2);
+    var cols = W >= 900 ? ((W >= 1180 && scraps.length % 4 === 0) ? 4 : 3) : 2;
     var gap = 40;
     var cw = phone ? 190 : 270;
     var ch = phone ? 215 : 310;
     var rows = Math.ceil(scraps.length / cols);
     var tidyH = phone ? ch + 48 : rows * ch + (rows - 1) * gap;
-    var messH = phone ? (Math.ceil(scraps.length / 2) - 1) * 150 + 36 + ch + 10 : 760;
+    var messH = phone ? (Math.ceil(scraps.length / 2) - 1) * 150 + 36 + ch + 10 : 820;
     var totalW = cols * cw + (cols - 1) * gap;
     var x0 = (W - totalW) / 2;
     board.style.height = (tidy ? tidyH : messH) + "px";
