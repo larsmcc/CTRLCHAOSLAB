@@ -436,7 +436,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <p class="more">Now I help founders and small brands launch products, get started and get unstuck. I audit websites, build brands and build sites that look as good as what they sell.</p>
       <div class="outside">
         <p class="eyebrow">Outside of work</p>
-        <p><button type="button" class="egg" data-egg="bingo">Professional bingo player</button>, <button type="button" class="egg" data-egg="give">philanthropist</button>, transportation enthusiast (<button type="button" class="egg" data-egg="train">trains</button>, <button type="button" class="egg" data-egg="plane">planes</button>, <button type="button" class="egg" data-egg="car">automobiles</button>), <button type="button" class="egg" data-egg="run">future marathon runner</button>, and <button type="button" class="egg" data-egg="meme">reformed meme maker</button>.</p>
+        <p><span class="egg" role="button" tabindex="0" data-egg="powder">Chasing powder from the Wasatch to Tahoe</span> (<span class="egg" role="button" tabindex="0" data-egg="tree">RIP to the skis that met a tree</span>), <span class="egg" role="button" tabindex="0" data-egg="skin">skinning uphill for a few minutes of downhill</span>, <span class="egg" role="button" tabindex="0" data-egg="crack">jamming my hands into desert cracks</span>, <span class="egg" role="button" tabindex="0" data-egg="trout">fishing for giant trout in Argentina</span>, <span class="egg" role="button" tabindex="0" data-egg="lost">getting lost from Peru to Alaska</span> and <span class="egg" role="button" tabindex="0" data-egg="truck">taking the truck places it probably shouldn't go</span>. <span class="egg" role="button" tabindex="0" data-egg="things">Connoisseur of things.</span></p>
       </div>
     </div>
   </section>
@@ -757,16 +757,18 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   memeEl.addEventListener("click", function (e) { if (e.target === memeEl) closeMeme(); });
 
   var EGGS = {
-    bingo: ball,
-    give: function () { toast("Yes, really. Ask me about it."); },
-    train: function () { fly("train"); },
-    plane: function () { fly("plane"); },
-    car: function () { fly("car"); },
-    run: function () { toast("Mile 0 of 26.2. Training starts Monday."); },
-    meme: openMeme
+    powder: function () { toast("Went skiing. It was fun. Will most likely go again."); },
+    tree: function () { toast("Skis: 0. Tree: 1."); },
+    skin: function () { toast("Two hours up. Four minutes down. Worth it."); },
+    crack: function () { toast("Bring tape. More tape than that."); },
+    trout: function () { toast("Yes, they really are that big down there."); },
+    lost: function () { toast("I don't know where I am right now."); },
+    truck: function () { VEH.car.msg = "It's fine. It's a truck."; fly("car"); },
+    things: function () { toast("Things I'm a connoisseur of: things."); }
   };
   [].slice.call(document.querySelectorAll(".egg")).forEach(function (b) {
     b.addEventListener("click", function () { var f = EGGS[b.getAttribute("data-egg")]; if (f) f(); });
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } });
   });
 
   /* 5. The fish keeps growing */
