@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Controlled Chaos Consulting | Marketing for founders and small brands</title>
-<meta name="description" content="Marketing consulting for founders and small brands. Product launches, getting started, getting unstuck, branding, websites and website audits. Former marketing director with DTC and outdoor industry roots.">
+<title>Controlled Chaos Consulting | Marketing Consultant in Salt Lake City, Utah</title>
+<meta name="description" content="Lars McCleary, a Salt Lake City marketing consultant for founders and small brands. Launches, trade shows and events, branding, web design, copywriting and website audits.">
+<link rel="canonical" href="https://ctrlchaoslab.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Controlled Chaos Consulting">
-<meta property="og:description" content="Make the chaos controlled. Marketing consulting for founders and small brands.">
+<meta property="og:url" content="https://ctrlchaoslab.com/">
+<meta property="og:site_name" content="Controlled Chaos Consulting">
+<meta property="og:title" content="Controlled Chaos Consulting | Lars McCleary">
+<meta property="og:description" content="Make the chaos controlled. Marketing for founders and small brands, from Salt Lake City.">
+<meta property="og:image" content="https://ctrlchaoslab.com/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Make the chaos controlled. Controlled Chaos Consulting.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Controlled Chaos Consulting", "alternateName": "CTRLCHAOS LAB", "url": "https://ctrlchaoslab.com/", "image": "https://ctrlchaoslab.com/og-home.png", "description": "Marketing consulting for founders and small brands in Salt Lake City and beyond: launches, trade shows and events, branding, web design, copywriting and website audits.", "email": "CTRLCHAOSConsulting@gmail.com", "telephone": "+1-385-319-1915", "address": {"@type": "PostalAddress", "addressLocality": "Salt Lake City", "addressRegion": "UT", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Salt Lake City"}, {"@type": "State", "name": "Utah"}, {"@type": "Country", "name": "United States"}], "founder": {"@type": "Person", "name": "Lars McCleary", "jobTitle": "Marketing Consultant"}}</script>
 <meta name="theme-color" content="#E3E1DA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232338FF'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Impact,sans-serif' text-anchor='middle' fill='white'%3ECC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,7 +203,7 @@ form{display:grid;gap:18px}
 
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:24px var(--pad);border-top:3px solid var(--ink)}
 .found{font-family:var(--marker);font-size:26px;color:var(--blue)}
-.dnc{font-family:var(--type);font-size:14px;color:#55544E;text-decoration:underline dotted;text-underline-offset:4px}
+.dnc{padding:0;border:0;background:none;cursor:pointer;font-family:var(--type);font-size:14px;color:#55544E;text-decoration:underline dotted;text-underline-offset:4px}
 .copy{font-family:var(--type);font-size:14px;letter-spacing:2px;text-transform:uppercase}
 
 /* easter egg layers */
@@ -492,11 +501,11 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 
   <section class="about" id="about">
     <div class="polaroid jit" id="polaroid">
-      <img src="images/about-photo.jpg" alt="Holding a large trout on a river at sunset" width="1050" height="1400">
+      <img src="images/about-photo.jpg" alt="Lars McCleary holding a large trout on a river at sunset" width="760" height="1013">
     </div>
     <div>
       <h2>about</h2>
-      <p class="lead">I was Director of Marketing at a DTC consumer goods brand. Before that, rafting outfitters and ski resorts, where you're selling a feeling and the marketing has to deliver on it.</p>
+      <p class="lead">Hi, I'm Lars McCleary, based in Salt Lake City. I was Director of Marketing at a DTC consumer goods brand. Before that, rafting outfitters and ski resorts, where you're selling a feeling and the marketing has to deliver on it.</p>
       <ul class="stats" aria-label="Results">
         <li class="st st-w"><b>7</b><span>product launches</span></li>
         <li class="st st-y"><b>3x</b><span>sold out</span></li>
@@ -556,8 +565,8 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 <footer>
   <span class="found">you found the bottom.</span>
   <!-- GIRAFFE: this points at the photo you sent. To host your own copy, save it as images/giraffe.jpg and change this href to images/giraffe.jpg -->
-  <a class="dnc" href="https://a-z-animals.com/media/2022/11/shutterstock_1351530734-1536x1024.jpg" target="_blank" rel="noopener">DO NOT CLICK</a>
-  <span class="copy">Controlled Chaos Consulting &copy; 2026</span>
+  <button type="button" class="dnc" id="dnc">DO NOT CLICK</button>
+  <span class="copy">Controlled Chaos Consulting &middot; Salt Lake City, Utah &copy; 2026</span>
 </footer>
 
 <nav class="dock" aria-label="Jump to a section">
@@ -1293,7 +1302,55 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     setTimeout(function () { L.remove(); }, list.length * 110 + 3200);
   }
 
-  var EGGS = { powder: powder, tree: tree, skin: skin, crack: crack, trout: trout, lost: lost, truck: truck, things: things };
+
+  /* DO NOT CLICK: a giraffe photobombs the page */
+  var SPOT = "#A8642A", HIDE = "#F2C14E";
+  var GIRAFFE =
+    '<svg viewBox="0 0 230 620" width="230" height="620" style="overflow:visible">' +
+    '<path d="M84 640 L72 178 L132 160 L156 640 Z" fill="' + HIDE + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M134 176 L150 196 L140 214 L156 236 L146 256 L162 280 L152 300 L166 324" fill="none" stroke="' + SPOT + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M86 230 L104 222 L114 240 L100 254 L84 248 Z M112 300 L132 292 L140 314 L124 326 L108 318 Z M82 360 L102 352 L108 376 L90 386 Z M118 420 L140 412 L146 438 L126 446 Z M84 486 L106 478 L112 504 L92 512 Z M122 552 L144 546 L150 572 L128 578 Z" fill="' + SPOT + '"/>' +
+    '<line x1="98" y1="70" x2="90" y2="30" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><circle cx="89" cy="26" r="9" fill="' + SPOT + '" stroke="' + INK + '" stroke-width="3"/>' +
+    '<line x1="124" y1="66" x2="124" y2="26" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><circle cx="124" cy="22" r="9" fill="' + SPOT + '" stroke="' + INK + '" stroke-width="3"/>' +
+    '<ellipse cx="72" cy="86" rx="22" ry="10" transform="rotate(-25 72 86)" fill="' + HIDE + '" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path class="egg-tongue" d="M178 140 Q 206 150 214 172 Q 196 168 182 152 Z" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M64 122 C 54 84 84 62 124 64 C 170 66 196 92 192 120 C 188 144 154 154 124 156 C 92 158 70 150 64 122 Z" fill="' + HIDE + '" stroke="' + INK + '" stroke-width="4"/>' +
+    '<ellipse cx="172" cy="124" rx="27" ry="23" fill="#F7DFA0" stroke="' + INK + '" stroke-width="3"/>' +
+    '<ellipse cx="176" cy="116" rx="4" ry="3" fill="' + INK + '"/>' +
+    '<path d="M152 138 Q 168 146 186 136" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M86 100 L102 92 L106 108 Z" fill="' + SPOT + '"/>' +
+    '<circle cx="118" cy="98" r="11" fill="#fff" stroke="' + INK + '" stroke-width="3"/><circle class="egg-pupil" cx="114" cy="99" r="5" fill="' + INK + '"/>' +
+    '<rect class="egg-lid" x="105" y="85" width="26" height="26" rx="13" fill="' + HIDE + '" stroke="' + INK + '" stroke-width="3" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)"/>' +
+    '</svg>';
+  function giraffe() {
+    var L = layer(), H = innerHeight, s = Math.max(0.6, Math.min(1.2, H / 760));
+    var g = el(L, "egg-abs", GIRAFFE);
+    var w = 230 * s, h = 620 * s;
+    g.firstChild.setAttribute("width", w); g.firstChild.setAttribute("height", h);
+    g.style.left = "auto"; g.style.right = (-20 * s) + "px"; g.style.top = "auto"; g.style.bottom = "0";
+    var inner = g.firstChild;
+    inner.style.transform = "scaleX(-1)";
+    var a = g.animate([
+      { transform: "translateY(" + (h + 40) + "px) rotate(0deg)" },
+      { transform: "translateY(" + (h * .18) + "px) rotate(-4deg)", offset: .14 },
+      { transform: "translateY(" + (h * .22) + "px) rotate(2deg)", offset: .2 },
+      { transform: "translateY(" + (h * .2) + "px) rotate(-6deg)", offset: .45 },
+      { transform: "translateY(" + (h * .2) + "px) rotate(3deg)", offset: .62 },
+      { transform: "translateY(" + (h * .2) + "px) rotate(0deg)", offset: .82 },
+      { transform: "translateY(" + (h + 40) + "px) rotate(0deg)" }
+    ], { duration: 3600, easing: "ease-in-out", fill: "forwards" });
+    g.style.transformOrigin = "50% 100%";
+    var lid = g.querySelector(".egg-lid"), pupil = g.querySelector(".egg-pupil"), tongue = g.querySelector(".egg-tongue");
+    lid.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)", offset: .5 }, { transform: "scaleY(0)" }], { duration: 240, delay: 1100 });
+    lid.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)", offset: .5 }, { transform: "scaleY(0)" }], { duration: 240, delay: 2300 });
+    pupil.animate([{ transform: "translate(0,0)" }, { transform: "translate(-3px,2px)", offset: .3 }, { transform: "translate(3px,-1px)", offset: .7 }, { transform: "translate(0,0)" }], { duration: 2400, delay: 600 });
+    tongue.style.transformBox = "fill-box"; tongue.style.transformOrigin = "0% 0%";
+    tongue.animate([{ transform: "scale(0)" }, { transform: "scale(1)", offset: .3 }, { transform: "scale(.6)", offset: .6 }, { transform: "scale(1)", offset: .8 }, { transform: "scale(0)" }], { duration: 1200, delay: 1500, fill: "both" });
+    a.onfinish = function () { L.remove(); };
+  }
+  var EGGS = { powder: powder, tree: tree, skin: skin, crack: crack, trout: trout, lost: lost, truck: truck, things: things, giraffe: giraffe };
+  var dnc = document.getElementById("dnc");
+  if (dnc) dnc.addEventListener("click", function () { window.playEgg("giraffe", dnc); });
   window.playEgg = function (name, source) {
     if (reduce || !EGGS[name]) return;
     EGGS[name](source);
