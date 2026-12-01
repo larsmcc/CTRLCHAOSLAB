@@ -149,6 +149,13 @@ h2.big{margin:8px 0 48px;max-width:1000px;font-family:var(--display);font-weight
 .about h2{font-family:var(--marker);font-weight:400;font-size:52px;line-height:1;color:var(--blue)}
 .about .lead{margin-top:14px;max-width:720px;font-size:clamp(20px,2.4vw,24px);line-height:1.4;font-weight:500}
 .about .more{margin-top:12px;max-width:680px;font-size:18px;line-height:1.5;color:var(--muted)}
+.stats{list-style:none;margin:26px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:16px 18px}
+.st{display:flex;flex-direction:column;justify-content:center;min-width:132px;padding:10px 16px 12px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.st b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1}
+.st span{margin-top:4px;font-family:var(--type);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.st-w{background:#fff;transform:rotate(-2deg)}
+.st-y{background:var(--tape);transform:rotate(1.5deg)}
+.st-b{background:var(--blue);color:#fff;transform:rotate(-1deg)}
 .outside{margin-top:22px;width:fit-content;max-width:720px;padding:14px 20px;background:var(--tape);border:3px solid var(--ink);transform:rotate(-.8deg)}
 .outside .eyebrow{margin-bottom:6px;font-size:13px;color:var(--ink)}
 .outside p{font-family:var(--type);font-size:17px;line-height:1.45}
@@ -292,6 +299,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   .about h2{font-size:38px}
   .about .lead{font-size:17px}
   .about .more{font-size:15px;margin-top:8px}
+  .stats{clear:both;margin:20px 0 16px;gap:12px 10px}
+  .st{min-width:0;flex:1 1 0;padding:8px 10px 10px;box-shadow:4px 4px 0 var(--ink)}
+  .st b{font-size:30px}
+  .st span{font-size:10.5px;letter-spacing:1px}
   .outside{padding:12px 14px}
   .outside p{font-size:15px}
 
@@ -480,8 +491,13 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     </div>
     <div>
       <h2>about</h2>
-      <p class="lead">I spent years as a Director of Marketing at a DTC consumer goods company, and before that at outdoor companies, including rafting outfitters and ski resorts. In those jobs the product is an experience, and the marketing has to deliver on it.</p>
-      <p class="more">Now I help founders and small brands launch products, get started and get unstuck. I audit websites, build brands and build sites that look as good as what they sell.</p>
+      <p class="lead">I was Director of Marketing at a DTC consumer goods brand. Before that, rafting outfitters and ski resorts, where you're selling a feeling and the marketing has to deliver on it.</p>
+      <ul class="stats" aria-label="Results">
+        <li class="st st-w"><b>7</b><span>product launches</span></li>
+        <li class="st st-y"><b>3x</b><span>sold out</span></li>
+        <li class="st st-b"><b>+27%</b><span>bookings</span></li>
+      </ul>
+      <p class="more">Now I'm on your side of the table. Launching something, just getting started or stuck and not sure why? I'll help with the plan, the brand, the words and the website.</p>
       <div class="outside">
         <p class="eyebrow">Outside of work</p>
         <p><span class="egg" data-egg="powder">Chasing powder from the Wasatch to Tahoe</span> (<span class="egg" data-egg="tree">RIP to the skis that met a tree</span>), <span class="egg" data-egg="skin">skinning uphill for a few minutes of downhill</span>, <span class="egg" data-egg="crack">jamming my hands into desert cracks</span>, <span class="egg" data-egg="trout">fishing for giant trout in Argentina</span>, <span class="egg" data-egg="lost">getting lost from Peru to Alaska</span> and <span class="egg" data-egg="truck">taking the truck places it probably shouldn't go</span>. <span class="egg" data-egg="things">Connoisseur of things.</span></p>
