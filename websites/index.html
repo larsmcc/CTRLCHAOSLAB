@@ -128,7 +128,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .copy{font-family:var(--type);font-size:14px;letter-spacing:2px;text-transform:uppercase}
 
 /* phone dock (same as the main site) */
-.dock{display:none}
+.dock,.swipe{display:none}
 
 @media (max-width:860px){
   .coupon{grid-template-columns:1fr;gap:36px;padding:44px 22px 30px}
@@ -137,19 +137,26 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
   .top{padding:14px var(--pad) 4px}
   .top nav{display:none}
-  .hero{padding:24px var(--pad) 44px}
+  .hero{padding:24px var(--pad) 24px}
   h1{margin-top:22px;gap:6px 16px}
   .lede{margin-top:24px}
   .hero-btns{margin-top:24px}
-  section{padding:52px var(--pad)}
+  section{padding:44px var(--pad)}
   h2.big{margin-bottom:16px}
   .sub{margin-bottom:32px;font-size:16px}
-  .scraps{gap:28px}
-  .scrap{width:100%;transform:none !important}
-  .plans{gap:36px}
-  .plan{width:100%;padding:30px 22px 24px}
-  .lowcash{margin-top:40px;transform:none}
-  .steps{gap:16px}
+  /* swipe sliders, same as the main site */
+  .swipe{display:block;margin-bottom:-6px;font-family:var(--marker);font-size:18px;color:var(--blue)}
+  .pricing .swipe{color:var(--tape)}
+  .scraps,.plans,.steps{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:18px;margin:0 calc(-1*var(--pad));padding:26px var(--pad) 12px;align-items:stretch}
+  .scraps::-webkit-scrollbar,.plans::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
+  .scraps::after,.plans::after,.steps::after{content:"";flex:0 0 1px}
+  .scrap{flex:0 0 74%;width:auto;scroll-snap-align:start;box-shadow:5px 5px 0 var(--ink)}
+  .scrap:nth-child(n){transform:none}
+  .plan{flex:0 0 84%;width:auto;padding:30px 20px 22px;scroll-snap-align:start;box-shadow:6px 6px 0 var(--blue)}
+  .plan.hot{box-shadow:6px 6px 0 #fff}
+  .plan .flag{right:8px}
+  .step{flex:0 0 72%;scroll-snap-align:start}
+  .lowcash{margin-top:28px;transform:none}
   .faq-list details{padding:16px 0}
   summary{font-size:22px}
   .two{grid-template-columns:1fr}
@@ -195,6 +202,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <p class="eyebrow">sound familiar?</p>
       <h2 class="big">You're great at what you do. <span class="hl">Google</span> doesn't know it yet.</h2>
       <p class="sub">Most of my clients aren't "tech people." That's the point. You shouldn't have to be.</p>
+      <p class="swipe" aria-hidden="true">swipe &rarr;</p>
       <div class="scraps">
         <div class="scrap"><p class="lb">Invisible</p><p class="de">People search for what you do and find your competitor instead.</p></div>
         <div class="scrap"><p class="lb">Facebook only</p><p class="de">Your "website" is a Facebook page you haven't posted on since 2022.</p></div>
@@ -211,6 +219,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <h2 class="big">No mystery quotes.</h2>
       <p class="sub">A one-time build, then a small monthly plan so you never have to think about it again. No surprise invoices.</p>
 
+      <p class="swipe" aria-hidden="true">swipe &rarr;</p>
       <div class="plans">
         <div class="plan">
           <h3>Starter</h3>
@@ -269,6 +278,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     <div class="inner">
       <p class="eyebrow">how it works</p>
       <h2 class="big">Four steps. You do about <span class="hl">30 minutes</span> of it.</h2>
+      <p class="swipe" aria-hidden="true">swipe &rarr;</p>
       <div class="steps">
         <div class="step"><p class="n">01</p><h3>Quick chat</h3><p>A 15-minute call or text thread about your business and what you need.</p></div>
         <div class="step"><p class="n">02</p><h3>Send the stuff</h3><p>Your logo, photos and info. No photos? I'll help with that.</p></div>
