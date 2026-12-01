@@ -79,7 +79,7 @@ body:not(.tidy) .p3{transform:rotate(-1deg)}
 .board{position:relative;max-width:1200px;margin:30px auto 20px}
 .scrap{position:relative;display:inline-block;vertical-align:top;width:min(300px,100%);min-height:310px;margin:0 12px 36px 0;padding:24px 22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
 .scrap::before,.polaroid::before{content:"";position:absolute;top:-16px;left:90px;width:90px;height:28px;background:var(--tape-c,rgba(255,225,77,.92));transform:rotate(-3deg)}
-html.js .board{height:700px;transition:height .7s var(--bounce)}
+html.js .board{height:760px;transition:height .7s var(--bounce)}
 html.js .scrap{position:absolute;left:0;top:0;margin:0;min-height:0}
 html.js.ready .scrap{transition:left .7s var(--bounce),top .7s var(--bounce),transform .7s var(--bounce)}
 .swipe,.dock,.textme,.l-short{display:none}
@@ -363,8 +363,14 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <article class="scrap jit c-w" data-fx=".85" data-fy=".59" data-rot="7" data-z="6">
         <div class="lb">Website</div><h3 class="ti">Visitors, but no sales</h3><p class="de">People visit the site, look around and quietly leave.</p>
       </article>
+      <article class="scrap jit c-b" data-fx=".07" data-fy=".86" data-rot="5" data-z="7">
+        <div class="lb">Web design</div><h3 class="ti">The site is stuck in 2014</h3><p class="de">Customers can't find you online, or what they find looks old and breaks on phones.</p>
+      </article>
       <article class="scrap jit c-y" data-fx=".97" data-fy=".03" data-rot="-5" data-z="2">
         <div class="lb">Brand</div><h3 class="ti">The brand looks scrappy</h3><p class="de">The product is great. The site and brand don't show it.</p>
+      </article>
+      <article class="scrap jit c-w" data-fx=".76" data-fy="1" data-rot="-6" data-z="7">
+        <div class="lb">Copy</div><h3 class="ti">The words aren't working</h3><p class="de">You know what you do. Your website, emails and ads just don't say it clearly.</p>
       </article>
       <article class="scrap jit c-k" data-fx=".47" data-fy="1" data-rot="-8" data-z="8">
         <div class="lb">Focus</div><h3 class="ti">Too many ideas</h3><p class="de">Every idea feels urgent. Nothing actually gets finished.</p>
@@ -381,8 +387,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <div class="card jit" style="background:var(--tape);transform:rotate(1deg)"><h3>Starting out</h3><p>Brand-new business and not sure where to begin? We sort what matters now from what can wait.</p></div>
       <div class="card jit" style="background:var(--blue);color:#fff;transform:rotate(-.6deg)"><h3>Getting unstuck</h3><p>Something isn't working and nobody knows why. I help you find the reason and the next move.</p></div>
       <div class="card jit" style="background:var(--blue);color:#fff;transform:rotate(1.2deg)"><h3>Branding help</h3><p>Building or sharpening your brand: the message, the look and the voice, so it matches the quality of what you sell.</p></div>
-      <div class="card jit" style="background:#fff;transform:rotate(-1deg)"><h3>Website development</h3><p>I design and build your site, or rebuild the one you have, so it's clear and easy to buy from.</p><p><a class="more-link" href="/websites/">See packages and pricing &rarr;</a></p></div>
-      <div class="card jit" style="background:var(--tape);transform:rotate(.8deg)"><h3>Website audits</h3><p>I go through your site like a first-time buyer. You get a list of what confuses people and what to fix first.</p></div>
+      <div class="card jit" style="background:var(--tape);transform:rotate(-.8deg)"><h3>Web design</h3><p>A site that looks as good as what you sell. Clean layout, your brand front and center, and built for phones first.</p></div>
+      <div class="card jit" style="background:#fff;transform:rotate(-1deg)"><h3>Website development</h3><p>I build your site, or rebuild the one you have, so it loads fast and is easy to buy from.</p><p><a class="more-link" href="/websites/">See packages and pricing &rarr;</a></p></div>
+      <div class="card jit" style="background:var(--blue);color:#fff;transform:rotate(.8deg)"><h3>Website audits</h3><p>I go through your site like a first-time buyer. You get a list of what confuses people and what to fix first.</p></div>
+      <div class="card jit" style="background:var(--tape);transform:rotate(-1.2deg)"><h3>Copywriting</h3><p>Website copy, product descriptions, emails and ads, written in your voice so people get it fast and want to buy.</p></div>
     </div>
   </section>
 
@@ -441,7 +449,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
         </span>
       </button>
     </div>
-    <p class="foot">DTC consumer goods, rafting outfitters, ski resorts and more.</p>
   </section>
 
   <section class="about" id="about">
@@ -546,13 +553,13 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   function layout() {
     var W = board.clientWidth;
     var phone = W < 600;
-    var cols = W >= 900 ? 3 : 2;
+    var cols = W >= 1180 ? 4 : (W >= 900 ? 3 : 2);
     var gap = 40;
     var cw = phone ? 190 : 270;
     var ch = phone ? 215 : 310;
     var rows = Math.ceil(scraps.length / cols);
     var tidyH = phone ? ch + 48 : rows * ch + (rows - 1) * gap;
-    var messH = phone ? 2 * 150 + 36 + ch + 10 : 700;
+    var messH = phone ? (Math.ceil(scraps.length / 2) - 1) * 150 + 36 + ch + 10 : 760;
     var totalW = cols * cw + (cols - 1) * gap;
     var x0 = (W - totalW) / 2;
     board.style.height = (tidy ? tidyH : messH) + "px";
