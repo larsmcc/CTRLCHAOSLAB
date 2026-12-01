@@ -100,6 +100,8 @@ h2.big{margin:8px 0 48px;max-width:1000px;font-family:var(--display);font-weight
 .card{position:relative;width:min(380px,100%);min-height:250px;padding:30px 28px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
 .card::before{content:"";position:absolute;top:-16px;left:130px;width:96px;height:28px;background:rgba(14,14,14,.2)}
 .card h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1;text-transform:uppercase}
+.more-link{font-family:var(--marker);font-size:22px;color:var(--blue);text-decoration:none}
+.more-link:hover{text-decoration:underline}
 .card p{margin-top:14px;font-family:var(--type);font-size:17px;line-height:1.5}
 
 /* brands */
@@ -282,8 +284,8 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   .found{font-size:20px}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
-  .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
-  .dock a{display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--paper);text-decoration:none;font-family:var(--display);font-size:19px;letter-spacing:1px;text-transform:uppercase}
+  .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .dock a{display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--paper);text-decoration:none;font-family:var(--display);font-size:17px;letter-spacing:.5px;text-transform:uppercase}
   .dock a.on{color:var(--tape);box-shadow:inset 0 -4px 0 var(--tape)}
   .dock a.go{background:var(--blue);color:#fff}
   .dock a.go.on{box-shadow:inset 0 -4px 0 var(--tape)}
@@ -366,7 +368,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <div class="card jit" style="background:var(--tape);transform:rotate(1deg)"><h3>Starting out</h3><p>Brand-new business and not sure where to begin? We sort what matters now from what can wait.</p></div>
       <div class="card jit" style="background:var(--blue);color:#fff;transform:rotate(-.6deg)"><h3>Getting unstuck</h3><p>Something isn't working and nobody knows why. I help you find the reason and the next move.</p></div>
       <div class="card jit" style="background:var(--blue);color:#fff;transform:rotate(1.2deg)"><h3>Branding help</h3><p>Building or sharpening your brand: the message, the look and the voice, so it matches the quality of what you sell.</p></div>
-      <div class="card jit" style="background:#fff;transform:rotate(-1deg)"><h3>Website development</h3><p>I design and build your site, or rebuild the one you have, so it's clear and easy to buy from.</p></div>
+      <div class="card jit" style="background:#fff;transform:rotate(-1deg)"><h3>Website development</h3><p>I design and build your site, or rebuild the one you have, so it's clear and easy to buy from.</p><p><a class="more-link" href="/websites/">See packages and pricing &rarr;</a></p></div>
       <div class="card jit" style="background:var(--tape);transform:rotate(.8deg)"><h3>Website audits</h3><p>I go through your site like a first-time buyer. You get a list of what confuses people and what to fix first.</p></div>
     </div>
   </section>
@@ -493,6 +495,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   <a href="#work" data-s="work">Work</a>
   <a href="#brands" data-s="brands">Brands</a>
   <a href="#about" data-s="about">About</a>
+  <a href="/websites/">Sites</a>
   <a href="#contact" data-s="contact" class="go">Contact</a>
 </nav>
 
