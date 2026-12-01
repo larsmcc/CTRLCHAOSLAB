@@ -141,8 +141,21 @@ h2.big{margin:8px 0 48px;max-width:1000px;font-family:var(--display);font-weight
 .outside{margin-top:22px;width:fit-content;max-width:720px;padding:14px 20px;background:var(--tape);border:3px solid var(--ink);transform:rotate(-.8deg)}
 .outside .eyebrow{margin-bottom:6px;font-size:13px;color:var(--ink)}
 .outside p{font-family:var(--type);font-size:17px;line-height:1.45}
-.egg{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted rgba(14,14,14,.35);text-underline-offset:4px}
-.egg:hover{color:var(--blue)}
+.egg{cursor:inherit;-webkit-tap-highlight-color:transparent}
+/* easter egg animations */
+.egg-layer{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.egg-abs{position:absolute;left:0;top:0;will-change:transform}
+.egg-wh{transform-box:fill-box;transform-origin:center;animation:eggspin .3s linear infinite}
+@keyframes eggspin{to{transform:rotate(360deg)}}
+.egg-puff{position:absolute;left:0;top:0;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.egg-tag{position:absolute;left:0;top:0;padding:6px 12px;background:#fff;border:3px solid var(--ink);font-family:var(--type);font-size:16px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.egg-tag.gold{background:var(--tape);font-family:var(--display);font-size:22px;text-transform:uppercase}
+.egg-tag::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-18px;width:36px;height:14px;background:rgba(255,225,77,.9);transform:rotate(-4deg)}
+.egg-tag.gold::before{background:rgba(255,255,255,.85)}
+.egg-tape{position:absolute;left:0;top:0;background:rgba(255,225,77,.93);clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 6%,80% 0,86% 9%,92% 0,100% 7%,100% 92%,95% 100%,90% 90%,84% 100%,78% 93%,20% 100%,14% 91%,8% 100%,3% 92%,0 100%)}
+.egg-word{position:absolute;left:0;top:0;font-family:var(--marker);color:var(--blue);white-space:nowrap}
+.egg-step{position:absolute;left:0;top:0;width:9px;height:15px;border-radius:50%;background:var(--ink)}
+
 
 /* contact */
 .contact{padding:70px var(--pad) 50px}
@@ -436,7 +449,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <p class="more">Now I help founders and small brands launch products, get started and get unstuck. I audit websites, build brands and build sites that look as good as what they sell.</p>
       <div class="outside">
         <p class="eyebrow">Outside of work</p>
-        <p><span class="egg" role="button" tabindex="0" data-egg="powder">Chasing powder from the Wasatch to Tahoe</span> (<span class="egg" role="button" tabindex="0" data-egg="tree">RIP to the skis that met a tree</span>), <span class="egg" role="button" tabindex="0" data-egg="skin">skinning uphill for a few minutes of downhill</span>, <span class="egg" role="button" tabindex="0" data-egg="crack">jamming my hands into desert cracks</span>, <span class="egg" role="button" tabindex="0" data-egg="trout">fishing for giant trout in Argentina</span>, <span class="egg" role="button" tabindex="0" data-egg="lost">getting lost from Peru to Alaska</span> and <span class="egg" role="button" tabindex="0" data-egg="truck">taking the truck places it probably shouldn't go</span>. <span class="egg" role="button" tabindex="0" data-egg="things">Connoisseur of things.</span></p>
+        <p><span class="egg" data-egg="powder">Chasing powder from the Wasatch to Tahoe</span> (<span class="egg" data-egg="tree">RIP to the skis that met a tree</span>), <span class="egg" data-egg="skin">skinning uphill for a few minutes of downhill</span>, <span class="egg" data-egg="crack">jamming my hands into desert cracks</span>, <span class="egg" data-egg="trout">fishing for giant trout in Argentina</span>, <span class="egg" data-egg="lost">getting lost from Peru to Alaska</span> and <span class="egg" data-egg="truck">taking the truck places it probably shouldn't go</span>. <span class="egg" data-egg="things">Connoisseur of things.</span></p>
       </div>
     </div>
   </section>
@@ -756,20 +769,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   document.getElementById("meme-close").addEventListener("click", closeMeme);
   memeEl.addEventListener("click", function (e) { if (e.target === memeEl) closeMeme(); });
 
-  var EGGS = {
-    powder: function () { toast("Went skiing. It was fun. Will most likely go again."); },
-    tree: function () { toast("Skis: 0. Tree: 1."); },
-    skin: function () { toast("Two hours up. Four minutes down. Worth it."); },
-    crack: function () { toast("Bring tape. More tape than that."); },
-    trout: function () { toast("Yes, they really are that big down there."); },
-    lost: function () { toast("I don't know where I am right now."); },
-    truck: function () { VEH.car.msg = "It's fine. It's a truck."; fly("car"); },
-    things: function () { toast("Things I'm a connoisseur of: things."); }
-  };
-  [].slice.call(document.querySelectorAll(".egg")).forEach(function (b) {
-    b.addEventListener("click", function () { var f = EGGS[b.getAttribute("data-egg")]; if (f) f(); });
-    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } });
-  });
 
   /* 5. The fish keeps growing */
   var fishLines = ["It was THIS big.", "No, bigger.", "Caught and released. Obviously.", "That's all the fish I have."];
@@ -808,6 +807,417 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     console.log("%cYou opened the console. Respect. Say hi: CTRLCHAOSConsulting@gmail.com", "font:14px monospace");
     console.log("%cTry: up up down down left right left right b a", "font:12px monospace;color:#2338FF");
   } catch (err) {}
+})();
+</script>
+<script>
+/* ===== easter egg animations (this block goes on the site) ===== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var INK = "#0E0E0E", BLUE = "#2338FF", TAPE = "#FFE14D", PAPER = "#E3E1DA";
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function sc() { return Math.max(0.55, Math.min(1, window.innerWidth / 760)); }
+  function layer() {
+    var d = document.createElement("div");
+    d.className = "egg-layer";
+    d.setAttribute("aria-hidden", "true");
+    document.body.appendChild(d);
+    return d;
+  }
+  function el(parent, cls, html) {
+    var d = document.createElement("div");
+    d.className = cls;
+    if (html) d.innerHTML = html;
+    parent.appendChild(d);
+    return d;
+  }
+  function fadeOut(node, at, ms) {
+    setTimeout(function () {
+      var a = node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms || 450, fill: "forwards" });
+      a.onfinish = function () { node.remove(); };
+    }, at);
+  }
+  function puff(L, x, y, size, opts) {
+    opts = opts || {};
+    var p = el(L, "egg-puff");
+    p.style.width = p.style.height = size + "px";
+    if (opts.dust) { p.style.background = "#D9C9A3"; p.style.borderColor = "rgba(14,14,14,.35)"; p.style.borderWidth = "2px"; }
+    var dx = opts.dx || rand(-30, 10), dy = opts.dy || rand(-40, -10);
+    var a = p.animate([
+      { transform: "translate(" + (x - size / 2) + "px," + (y - size / 2) + "px) scale(.2)", opacity: 1 },
+      { transform: "translate(" + (x - size / 2 + dx * .5) + "px," + (y - size / 2 + dy * .5) + "px) scale(1)", opacity: 1, offset: .35 },
+      { transform: "translate(" + (x - size / 2 + dx) + "px," + (y - size / 2 + dy) + "px) scale(1.15)", opacity: 0 }
+    ], { duration: opts.dur || 900, easing: "ease-out" });
+    a.onfinish = function () { p.remove(); };
+  }
+
+  var SKIER =
+    '<svg viewBox="0 0 90 80" width="90" height="80">' +
+    '<line x1="10" y1="68" x2="86" y2="60" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M40 48 L34 63 M53 50 L58 62" stroke="' + INK + '" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+    '<polygon points="34,48 48,20 64,26 55,52" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<line x1="60" y1="32" x2="28" y2="64" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+    '<circle cx="57" cy="12" r="9" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="3"/>' +
+    '<rect x="55" y="7" width="13" height="6" rx="2" fill="' + TAPE + '" stroke="' + INK + '" stroke-width="2"/>' +
+    '</svg>';
+
+  /* 1. Chasing powder */
+  function powder() {
+    var L = layer(), W = innerWidth, H = innerHeight, s = sc();
+    var sk = el(L, "egg-abs", SKIER); sk.style.zIndex = 2;
+    var x0 = -130, y0 = H * 0.16, x1 = W + 130, y1 = H * 0.7, dur = 1700;
+    var ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI * 0.6;
+    sk.animate([
+      { transform: "translate(" + x0 + "px," + y0 + "px) rotate(" + ang + "deg) scale(" + (1.3 * s) + ")" },
+      { transform: "translate(" + x1 + "px," + y1 + "px) rotate(" + ang + "deg) scale(" + (1.3 * s) + ")" }
+    ], { duration: dur, easing: "linear", fill: "forwards" });
+    var t0 = performance.now(), last = 0;
+    (function tick(now) {
+      var t = (now - t0) / dur;
+      if (t > 1) return;
+      if (now - last > 30) {
+        last = now;
+        var x = x0 + (x1 - x0) * t + 30 * s, y = y0 + (y1 - y0) * t + 70 * s;
+        for (var i = 0; i < 2; i++) puff(L, x + rand(-20, 20) * s, y + rand(-10, 15) * s, rand(34, 92) * s, { dx: rand(-60, -10), dy: rand(-50, -10), dur: rand(800, 1200) });
+      }
+      requestAnimationFrame(tick);
+    })(t0);
+    setTimeout(function () { L.remove(); }, dur + 1400);
+  }
+
+  /* 2. RIP to the skis that met a tree */
+  function tree() {
+    var L = layer(), s = sc();
+    var box = el(L, "egg-abs");
+    box.style.cssText = "left:50%;top:auto;bottom:0;width:600px;height:340px;transform-origin:bottom center;transform:translateX(-50%) scale(" + s + ")";
+    var ground = el(box, "egg-abs");
+    ground.style.cssText = "left:-40px;top:300px;width:680px;height:60px;background:#fff;border:3px solid " + INK + ";border-radius:40px 40px 0 0";
+    var tr = el(box, "egg-abs",
+      '<svg viewBox="0 0 120 210" width="120" height="210">' +
+      '<rect x="52" y="168" width="16" height="42" fill="' + INK + '"/>' +
+      '<polygon points="60,4 20,78 100,78" fill="' + INK + '"/>' +
+      '<polygon points="60,44 10,128 110,128" fill="' + INK + '"/>' +
+      '<polygon points="60,90 0,172 120,172" fill="' + INK + '"/>' +
+      '<path d="M44 34 L60 24 L76 34 M30 100 L46 94 M74 94 L92 102 M22 150 L38 144 M84 146 L102 152" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+      '</svg>');
+    tr.style.cssText = "left:400px;top:96px;transform-origin:60px 210px";
+    tr.animate([{ transform: "translateY(260px)" }, { transform: "translateY(-14px)", offset: .7 }, { transform: "translateY(0)" }], { duration: 420, easing: "ease-out", fill: "both" });
+
+    var sk = el(box, "egg-abs", SKIER);
+    sk.style.transformOrigin = "45px 70px";
+    sk.animate([{ transform: "translate(-160px,232px)" }, { transform: "translate(330px,232px)" }], { duration: 520, delay: 300, easing: "ease-in", fill: "both" });
+
+    var hit = 820;
+    setTimeout(function () {
+      tr.animate([{ transform: "rotate(0)" }, { transform: "rotate(-7deg)" }, { transform: "rotate(6deg)" }, { transform: "rotate(-3deg)" }, { transform: "rotate(0)" }], { duration: 520 });
+      sk.innerHTML = SKIER.replace(/<line x1="10" y1="68"[^>]*\/>/, "");
+      sk.animate([
+        { transform: "translate(330px,232px) rotate(0)" },
+        { transform: "translate(300px,210px) rotate(-60deg)", offset: .4 },
+        { transform: "translate(280px,250px) rotate(-95deg)" }
+      ], { duration: 500, easing: "ease-out", fill: "forwards" });
+      for (var i = 0; i < 6; i++) puff(box, 395 + rand(-10, 10), rand(160, 290), rand(30, 60), { dx: rand(-60, 20), dy: rand(-60, -10) });
+      [{ end: 70, x: 150, dx: -40 }, { end: -70, x: 150, dx: 40 }].forEach(function (k, i) {
+        var ski = el(box, "egg-abs");
+        ski.style.cssText = "width:100px;height:10px;border-radius:6px;background:" + (i ? BLUE : INK) + ";border:2px solid " + INK;
+        ski.animate([
+          { transform: "translate(300px,290px) rotate(0)" },
+          { transform: "translate(" + (225 + k.dx) + "px,30px) rotate(" + (k.end > 0 ? 560 : -560) + "deg)", offset: .45 },
+          { transform: "translate(" + k.x + "px,248px) rotate(" + (k.end > 0 ? 1080 + k.end : -1080 + k.end) + "deg)" }
+        ], { duration: 1050, easing: "cubic-bezier(.25,.6,.45,1)", fill: "forwards" });
+      });
+      setTimeout(function () {
+        var rip = el(box, "egg-tag gold", "RIP");
+        rip.animate([
+          { transform: "translate(170px,190px) rotate(-8deg) scale(0)" },
+          { transform: "translate(170px,190px) rotate(-8deg) scale(1.25)", offset: .6 },
+          { transform: "translate(170px,190px) rotate(-8deg) scale(1)" }
+        ], { duration: 380, easing: "ease-out", fill: "forwards" });
+      }, 1050);
+    }, hit);
+    fadeOut(L, 4300, 500);
+  }
+
+  /* 3. Skinning uphill for a few minutes of downhill */
+  function skin() {
+    var L = layer(), s = sc();
+    var box = el(L, "egg-abs");
+    box.style.cssText = "left:auto;right:0;top:auto;bottom:0;width:560px;height:360px;transform-origin:bottom right;transform:scale(" + s + ")";
+    var up = [[70, 340], [205, 318], [112, 262], [232, 238], [168, 190], [252, 166], [222, 122], [270, 98], [290, 26]];
+    var down = [[290, 26], [545, 356]];
+    var pts = function (a) { return a.map(function (p) { return p.join(","); }).join(" "); };
+    box.innerHTML =
+      '<svg class="egg-abs" viewBox="0 0 560 360" width="560" height="360" style="overflow:visible">' +
+      '<polygon points="20,362 290,20 560,362" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<polygon points="290,20 236,88 262,80 290,100 318,78 346,92" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<polyline id="egg-up" points="' + pts(up) + '" fill="none" stroke="' + TAPE + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<polyline id="egg-down" points="' + pts(down) + '" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>' +
+      '</svg>';
+    var svg = box.firstChild;
+    var upL = svg.querySelector("#egg-up"), dnL = svg.querySelector("#egg-down");
+    svg.removeAttribute("id"); upL.removeAttribute("id"); dnL.removeAttribute("id");
+    box.animate([{ transform: "translateY(380px) scale(" + s + ")" }, { transform: "translateY(0) scale(" + s + ")" }], { duration: 380, easing: "ease-out" });
+    var lenU = upL.getTotalLength(), lenD = dnL.getTotalLength();
+    upL.style.strokeDasharray = lenU; upL.style.strokeDashoffset = lenU;
+    dnL.style.strokeDasharray = lenD; dnL.style.strokeDashoffset = lenD;
+    var climb = 3000, start = 400;
+
+    var me = el(box, "egg-abs", SKIER);
+    me.style.cssText = "width:90px;height:80px;transform-origin:45px 68px";
+    var segs = [], tot = 0;
+    for (var i = 1; i < up.length; i++) { var d = Math.hypot(up[i][0] - up[i - 1][0], up[i][1] - up[i - 1][1]); segs.push(d); tot += d; }
+    var k = [], acc = 0;
+    for (var j = 0; j < up.length; j++) {
+      if (j > 0) acc += segs[j - 1];
+      var dir = j < up.length - 1 ? (up[j + 1][0] < up[j][0] ? -1 : 1) : 1;
+      k.push({ transform: "translate(" + (up[j][0] - 45) + "px," + (up[j][1] - 68) + "px) scale(" + (0.42 * dir) + ",.42)", offset: acc / tot });
+    }
+    me.animate(k, { duration: climb, delay: start, easing: "linear", fill: "both" });
+    upL.animate([{ strokeDashoffset: lenU }, { strokeDashoffset: 0 }], { duration: climb, delay: start, easing: "linear", fill: "both" });
+
+    var w1 = el(box, "egg-word", "2 hours");
+    w1.style.fontSize = "30px";
+    w1.animate([{ transform: "translate(40px,180px) rotate(-8deg) scale(0)" }, { transform: "translate(40px,180px) rotate(-8deg) scale(1)" }], { duration: 300, delay: start + 200, easing: "ease-out", fill: "both" });
+
+    var pause = 380, go = start + climb + pause, dDur = 360;
+    me.animate([
+      { transform: "translate(" + (290 - 45) + "px," + (26 - 68) + "px) rotate(52deg) scale(.42)" },
+      { transform: "translate(" + (545 - 45) + "px," + (356 - 68) + "px) rotate(52deg) scale(.42)" }
+    ], { duration: dDur, delay: go, easing: "ease-in", fill: "forwards" });
+    dnL.animate([{ strokeDashoffset: lenD }, { strokeDashoffset: 0 }], { duration: dDur, delay: go, easing: "ease-in", fill: "both" });
+    setTimeout(function () {
+      var w2 = el(box, "egg-word", "4 min");
+      w2.style.fontSize = "34px";
+      w2.animate([{ transform: "translate(420px,120px) rotate(6deg) scale(0)" }, { transform: "translate(420px,120px) rotate(6deg) scale(1.2)", offset: .7 }, { transform: "translate(420px,120px) rotate(6deg) scale(1)" }], { duration: 320, easing: "ease-out", fill: "both" });
+      for (var i = 0; i < 9; i++) puff(box, 530 + rand(-25, 25), 340 + rand(-20, 10), rand(36, 80), { dx: rand(-70, 30), dy: rand(-80, -20), dur: 1000 });
+    }, go + dDur - 40);
+    fadeOut(L, go + dDur + 1500, 500);
+  }
+
+  /* 4. Jamming my hands into desert cracks */
+  function crack(source) {
+    var L = layer(), W = innerWidth, H = innerHeight, s = sc();
+    var x = W * rand(.38, .62), y = -10, p = [[x, y]];
+    while (y < H + 20) { y += rand(45, 80); x += rand(-48, 48); p.push([x, y]); }
+    var d = "M" + p.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" L");
+    var b = p[Math.floor(p.length * .4)], b2 = p[Math.floor(p.length * .7)];
+    var br = "M" + b[0] + " " + b[1] + " l" + rand(40, 70) + " " + rand(20, 40) + " l" + rand(20, 40) + " " + rand(30, 50);
+    var br2 = "M" + b2[0] + " " + b2[1] + " l" + -rand(40, 70) + " " + rand(10, 30) + " l" + -rand(20, 40) + " " + rand(30, 50);
+    L.innerHTML = '<svg width="' + W + '" height="' + H + '" style="position:absolute;inset:0">' +
+      '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (7 * s) + '" stroke-linejoin="miter"/>' +
+      '<path d="' + br + '" fill="none" stroke="' + INK + '" stroke-width="' + (4 * s) + '"/>' +
+      '<path d="' + br2 + '" fill="none" stroke="' + INK + '" stroke-width="' + (4 * s) + '"/></svg>';
+    [].forEach.call(L.querySelectorAll("path"), function (path, i) {
+      var len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: i ? 220 : 420, delay: i ? 380 : 0, easing: "ease-in", fill: "both" });
+    });
+    var shakeEl = source && source.closest ? (source.closest(".outside") || source) : null;
+    setTimeout(function () {
+      if (shakeEl) shakeEl.animate([{ translate: "0 0" }, { translate: "-8px 3px" }, { translate: "7px -3px" }, { translate: "-5px 2px" }, { translate: "3px 0" }, { translate: "0 0" }], { duration: 360 });
+    }, 300);
+    var n = 6;
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var q = p[Math.min(p.length - 1, Math.round((i + .5) * (p.length - 1) / n))];
+        var t = el(L, "egg-tape");
+        var w = 120 * s, h = 30 * s, r = rand(-28, 28);
+        t.style.width = w + "px"; t.style.height = h + "px";
+        t.animate([
+          { transform: "translate(" + (q[0] - w / 2) + "px," + (q[1] - h / 2) + "px) rotate(" + r + "deg) scale(1.9)", opacity: 0 },
+          { transform: "translate(" + (q[0] - w / 2) + "px," + (q[1] - h / 2) + "px) rotate(" + r + "deg) scale(1)", opacity: 1 }
+        ], { duration: 160, delay: 760 + i * 150, easing: "ease-in", fill: "both" });
+      })(i);
+    }
+    fadeOut(L, 760 + n * 150 + 1500, 500);
+  }
+
+  /* 5. Giant trout (gets bigger every click) */
+  var troutN = 0, SIZES = [1, 1.5, 2.2, 3.1, 4.4];
+  var FISH =
+    '<svg viewBox="0 0 170 84" width="170" height="84"><g transform="translate(170,0) scale(-1,1)">' +
+    '<polygon points="136,42 166,14 158,42 166,70" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M8 42 C38 4 112 4 140 42 C112 80 38 80 8 42Z" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' +
+    '<path d="M30 45 C62 34 104 34 132 42" stroke="#FF6F91" stroke-width="9" stroke-linecap="round" fill="none"/>' +
+    '<circle cx="70" cy="24" r="3" fill="' + INK + '"/><circle cx="92" cy="22" r="3" fill="' + INK + '"/><circle cx="112" cy="28" r="3" fill="' + INK + '"/><circle cx="84" cy="60" r="3" fill="' + INK + '"/><circle cx="106" cy="58" r="3" fill="' + INK + '"/>' +
+    '<path d="M70 10 L82 0 L96 12" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<circle cx="30" cy="36" r="5" fill="' + INK + '"/><path d="M8 44 L20 46" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+    '</g></svg>';
+  function splash(L, x, y, s) {
+    for (var i = 0; i < 12; i++) {
+      var dr = el(L, "egg-abs");
+      var sz = rand(8, 16) * s;
+      dr.style.cssText = "width:" + sz + "px;height:" + sz + "px;border-radius:50%;background:" + BLUE + ";border:2px solid " + INK;
+      var vx = rand(-120, 120) * s, vy = rand(-170, -70) * s;
+      var a = dr.animate([
+        { transform: "translate(" + x + "px," + y + "px)", opacity: 1 },
+        { transform: "translate(" + (x + vx * .6) + "px," + (y + vy) + "px)", opacity: 1, offset: .5 },
+        { transform: "translate(" + (x + vx) + "px," + (y + 30) + "px)", opacity: 0 }
+      ], { duration: 750, easing: "ease-out" });
+      (function (dr) { a.onfinish = function () { dr.remove(); }; })(dr);
+    }
+  }
+  function trout() {
+    var L = layer(), W = innerWidth, H = innerHeight, s = sc();
+    var size = SIZES[Math.min(troutN, SIZES.length - 1)];
+    troutN = (troutN + 1) % (SIZES.length + 1);
+    var f = el(L, "egg-abs", FISH);
+    var fw = 170 * size * s, fh = 84 * size * s;
+    f.style.width = fw + "px"; f.style.height = fh + "px";
+    f.firstChild.setAttribute("width", fw); f.firstChild.setAttribute("height", fh);
+    var x0 = W * .1, x1 = W * .9, base = H + fh * .3, apex = Math.max(fh * .7, H * .3), dur = 1500, k = [];
+    for (var i = 0; i <= 12; i++) {
+      var t = i / 12, x = x0 + (x1 - x0) * t, y = base - (base - apex) * 4 * t * (1 - t);
+      var slope = -(base - apex) * 4 * (1 - 2 * t) / (x1 - x0);
+      var ang = Math.atan(slope) * 180 / Math.PI;
+      k.push({ transform: "translate(" + (x - fw / 2) + "px," + (y - fh / 2) + "px) rotate(" + ang + "deg)" });
+    }
+    f.animate(k, { duration: dur, easing: "linear", fill: "forwards" });
+    splash(L, x0, H - 10, Math.min(2, size * s));
+    setTimeout(function () { splash(L, x1, H - 10, Math.min(2, size * s)); }, dur * .92);
+    setTimeout(function () { L.remove(); }, dur + 900);
+  }
+
+  /* 6. Getting lost from Peru to Alaska */
+  function lost() {
+    var L = layer(), W = innerWidth, H = innerHeight, s = sc();
+    var P = [];
+    for (var i = 0; i < 7; i++) P.push([rand(W * .1, W * .9), rand(H * .15, H * .85)]);
+    var d = "M" + P[0][0] + " " + P[0][1];
+    for (var j = 1; j < P.length - 1; j++) {
+      var mx = (P[j][0] + P[j + 1][0]) / 2, my = (P[j][1] + P[j + 1][1]) / 2;
+      d += " Q" + P[j][0] + " " + P[j][1] + " " + mx + " " + my;
+    }
+    var end = P[P.length - 1];
+    d += " T" + end[0] + " " + end[1];
+    var probe = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    probe.style.cssText = "position:absolute;width:0;height:0";
+    probe.innerHTML = '<path d="' + d + '"/>';
+    L.appendChild(probe);
+    var path = probe.firstChild, len = path.getTotalLength();
+    var gap = 24 * s, n = Math.min(90, Math.floor(len / gap)), per = Math.min(40, 2600 / n);
+    for (var k = 0; k < n; k++) {
+      var a = path.getPointAtLength(k * gap), b = path.getPointAtLength(Math.min(len, k * gap + 2));
+      var ang = Math.atan2(b.y - a.y, b.x - a.x);
+      var side = k % 2 ? 1 : -1, off = 7 * s * side;
+      var x = a.x - Math.sin(ang) * off, y = a.y + Math.cos(ang) * off;
+      var st = el(L, "egg-step");
+      st.style.width = 9 * s + "px"; st.style.height = 15 * s + "px";
+      st.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (ang * 180 / Math.PI + 90) + "deg)";
+      st.style.opacity = 0;
+      st.animate([{ opacity: 0 }, { opacity: .85, offset: .05 }, { opacity: .85, offset: .75 }, { opacity: 0 }], { duration: 3400, delay: k * per, fill: "both" });
+    }
+    var tEnd = n * per;
+    var pin = el(L, "egg-abs",
+      '<svg viewBox="0 0 44 60" width="' + 66 * s + '" height="' + 90 * s + '"><path d="M22 58 C22 58 4 34 4 21 A18 18 0 1 1 40 21 C40 34 22 58 22 58Z" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="21" r="7" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="3"/></svg>');
+    var px = end[0] - 33 * s, py = end[1] - 88 * s;
+    pin.style.transformOrigin = (33 * s) + "px " + (88 * s) + "px";
+    pin.animate([
+      { transform: "translate(" + px + "px," + (py - 300) + "px)", opacity: 0 },
+      { transform: "translate(" + px + "px," + py + "px)", opacity: 1, offset: .55 },
+      { transform: "translate(" + px + "px," + (py - 26) + "px)", offset: .75 },
+      { transform: "translate(" + px + "px," + py + "px)" }
+    ], { duration: 520, delay: tEnd, easing: "ease-in", fill: "both" });
+    pin.animate([
+      { transform: "translate(" + px + "px," + py + "px) rotate(0)" },
+      { transform: "translate(" + px + "px," + py + "px) rotate(-28deg)" },
+      { transform: "translate(" + px + "px," + py + "px) rotate(26deg)" },
+      { transform: "translate(" + px + "px," + py + "px) rotate(-20deg)" },
+      { transform: "translate(" + px + "px," + py + "px) rotate(14deg)" },
+      { transform: "translate(" + px + "px," + py + "px) rotate(0)" }
+    ], { duration: 900, delay: tEnd + 560, easing: "ease-in-out", fill: "forwards" });
+    var q = el(L, "egg-word", "?");
+    q.style.fontSize = 86 * s + "px"; q.style.lineHeight = "1";
+    var qx = end[0] + 10 * s, qy = end[1] - 190 * s;
+    q.animate([
+      { transform: "translate(" + qx + "px," + qy + "px) rotate(12deg) scale(0)" },
+      { transform: "translate(" + qx + "px," + qy + "px) rotate(12deg) scale(1.3)", offset: .6 },
+      { transform: "translate(" + qx + "px," + qy + "px) rotate(12deg) scale(1)" }
+    ], { duration: 380, delay: tEnd + 1300, easing: "ease-out", fill: "both" });
+    fadeOut(L, tEnd + 2800, 500);
+  }
+
+  /* 7. Taking the truck places it probably shouldn't go */
+  var TRUCK =
+    '<svg viewBox="0 0 224 112" width="224" height="112">' +
+    '<rect x="16" y="34" width="80" height="6" fill="' + INK + '"/><rect x="22" y="34" width="6" height="14" fill="' + INK + '"/><rect x="84" y="34" width="6" height="14" fill="' + INK + '"/>' +
+    '<path d="M8 80 L8 48 L102 48 L114 20 L168 20 L192 48 L214 54 L216 80 Z" fill="#C9B48A" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M120 27 L140 27 L140 47 L110 47 Z" fill="#DCE6FF" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M146 27 L164 27 L184 47 L146 47 Z" fill="#DCE6FF" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<line x1="102" y1="48" x2="102" y2="80" stroke="' + INK + '" stroke-width="3"/>' +
+    '<rect x="206" y="58" width="9" height="8" fill="' + TAPE + '" stroke="' + INK + '" stroke-width="2"/>' +
+    '<rect x="2" y="74" width="16" height="8" fill="' + INK + '"/><rect x="204" y="74" width="16" height="8" fill="' + INK + '"/>' +
+    '<g class="egg-wh"><circle cx="56" cy="84" r="22" fill="' + INK + '"/><circle cx="56" cy="84" r="9" fill="' + PAPER + '"/><rect x="54" y="64" width="4" height="12" fill="' + PAPER + '"/></g>' +
+    '<g class="egg-wh"><circle cx="172" cy="84" r="22" fill="' + INK + '"/><circle cx="172" cy="84" r="9" fill="' + PAPER + '"/><rect x="170" y="64" width="4" height="12" fill="' + PAPER + '"/></g>' +
+    '</svg>';
+  function truck() {
+    var L = layer(), W = innerWidth, H = innerHeight, s = sc();
+    var tw = 224 * s * 1.1, th = 112 * s * 1.1, groundY = H - 24;
+    var rock = el(L, "egg-abs",
+      '<svg viewBox="0 0 90 44" width="' + 90 * s + '" height="' + 44 * s + '"><path d="M4 44 L14 16 L34 4 L60 8 L80 22 L88 44 Z" fill="#8F8A80" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><path d="M30 20 L44 14" stroke="' + PAPER + '" stroke-width="3" stroke-linecap="round"/></svg>');
+    var rockX = W * .55;
+    rock.style.transform = "translate(" + (rockX - 45 * s) + "px," + (groundY - 44 * s + 4) + "px)";
+    rock.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "both" });
+
+    var t = el(L, "egg-abs", TRUCK);
+    t.firstChild.setAttribute("width", tw); t.firstChild.setAttribute("height", th);
+    t.style.transformOrigin = (tw / 2) + "px " + th + "px";
+    var x0 = -tw - 40, x1 = W + 60, dur = Math.max(2400, W * 2.2), y0 = groundY - th;
+    var oHit = (rockX - 50 * s - tw * .92 - x0) / (x1 - x0);
+    var jump = [[0, 0, 0], [oHit, 0, 0], [oHit + .03, -40, -14], [oHit + .09, -120, -4], [oHit + .15, -40, 9], [oHit + .18, 0, 4], [oHit + .2, -14, 0], [oHit + .22, 0, 0], [1, 0, 0]];
+    var k = jump.map(function (j) {
+      var o = Math.max(0, Math.min(1, j[0]));
+      return { transform: "translate(" + (x0 + (x1 - x0) * o) + "px," + (y0 + j[1] * s) + "px) rotate(" + j[2] + "deg)", offset: o };
+    });
+    t.animate(k, { duration: dur, easing: "linear", fill: "forwards" });
+
+    var t0 = performance.now(), last = 0, landed = false;
+    (function tick(now) {
+      var o = (now - t0) / dur;
+      if (o > 1) return;
+      var x = x0 + (x1 - x0) * o;
+      var air = o > oHit + .02 && o < oHit + .17;
+      if (!air && now - last > 55) {
+        last = now;
+        puff(L, x + 10 * s, groundY - 10 * s, rand(26, 54) * s, { dust: true, dx: rand(-70, -30), dy: rand(-40, -10), dur: 900 });
+      }
+      if (!landed && o > oHit + .17) {
+        landed = true;
+        for (var i = 0; i < 10; i++) puff(L, x + rand(0, tw), groundY - 6, rand(34, 70) * s, { dust: true, dx: rand(-80, 80), dy: rand(-60, -20), dur: 1000 });
+      }
+      requestAnimationFrame(tick);
+    })(t0);
+    fadeOut(rock, dur - 200, 400);
+    setTimeout(function () { L.remove(); }, dur + 1100);
+  }
+
+  /* 8. Connoisseur of things */
+  var THINGS = ["a thing", "another thing", "thing #47", "a nice thing", "thing (rare)", "a lesser thing", "things", "the other thing", "a thing, probably", "thing (used)", "a good thing", "thing #2", "an okay thing", "thing (vintage)", "a whole thing"];
+  function things() {
+    var L = layer(), W = innerWidth, H = innerHeight, s = sc();
+    var list = THINGS.slice().sort(function () { return Math.random() - .5; });
+    list.splice(Math.floor(rand(4, 9)), 0, "THE THING");
+    list.forEach(function (label, i) {
+      var tag = el(L, "egg-tag" + (label === "THE THING" ? " gold" : ""), label);
+      tag.style.fontSize = (label === "THE THING" ? 26 : 16) * s + "px";
+      var x = rand(W * .04, W * .86), sw = rand(-60, 60), r0 = rand(-30, 30), r1 = r0 + rand(-200, 200);
+      var a = tag.animate([
+        { transform: "translate(" + x + "px,-90px) rotate(" + r0 + "deg)" },
+        { transform: "translate(" + (x + sw) + "px," + H * .45 + "px) rotate(" + (r0 + r1) / 2 + "deg)", offset: .45 },
+        { transform: "translate(" + (x - sw * .6) + "px," + (H + 90) + "px) rotate(" + r1 + "deg)" }
+      ], { duration: rand(2000, 3000), delay: i * 110, easing: "cubic-bezier(.35,.1,.65,.9)", fill: "both" });
+      a.onfinish = function () { tag.remove(); };
+    });
+    setTimeout(function () { L.remove(); }, list.length * 110 + 3200);
+  }
+
+  var EGGS = { powder: powder, tree: tree, skin: skin, crack: crack, trout: trout, lost: lost, truck: truck, things: things };
+  window.playEgg = function (name, source) {
+    if (reduce || !EGGS[name]) return;
+    EGGS[name](source);
+  };
+  [].forEach.call(document.querySelectorAll(".egg"), function (b) {
+    b.addEventListener("click", function () { window.playEgg(b.getAttribute("data-egg"), b); });
+  });
 })();
 </script>
 </body>
