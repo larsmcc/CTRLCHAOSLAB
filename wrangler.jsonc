@@ -2,8 +2,14 @@
   // Tells Cloudflare how to publish the CTRLCHAOS LAB site from GitHub.
   // "name" must match the Worker's name in the Cloudflare dashboard.
   "name": "curly-hall-0210",
+  // worker.js serves the site and emails contact-form messages.
+  "main": "worker.js",
   "compatibility_date": "2026-11-26",
+  // Keep the variables set in the Cloudflare dashboard on every deploy.
+  "keep_vars": true,
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }
