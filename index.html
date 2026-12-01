@@ -88,6 +88,17 @@ html.js.ready .scrap{transition:left .7s var(--bounce),top .7s var(--bounce),tra
 .c-b{background:var(--blue);color:#fff}
 .c-k{background:var(--ink);color:#fff}
 .lb{font-family:var(--type);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.scrap .fx{display:none}
+.scrap.fixing > :not(.fx){display:none}
+.scrap.fixing .fx{display:block}
+.fx-k{font-family:var(--marker);font-size:28px;line-height:1.05;color:var(--blue);transform:rotate(-2deg)}
+.c-b .fx-k,.c-k .fx-k{color:var(--tape)}
+.fx-de{margin-top:14px;font-family:var(--type);font-size:17px;line-height:1.5}
+.fx-go{display:inline-block;margin-top:16px;font-family:var(--display);font-size:20px;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;color:inherit;border-bottom:3px solid currentColor}
+.fx-go:hover{color:inherit;opacity:.75}
+body.tidy .scrap{cursor:pointer}
+body.tidy .scrap::after{content:"\21BB";position:absolute;right:12px;bottom:8px;font-size:22px;line-height:1;opacity:.55}
+body.tidy .scrap:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .ti{margin-top:12px;font-family:var(--display);font-weight:400;font-size:38px;line-height:1.1;text-transform:uppercase}
 .de{margin-top:12px;font-family:var(--type);font-size:16px;line-height:1.5}
 
@@ -243,6 +254,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   .ti{font-size:24px;margin-top:8px}
   .de{font-size:14px;margin-top:8px;line-height:1.4}
   .lb{font-size:11px}
+  .fx-k{font-size:21px}
+  .fx-de{font-size:13.5px;line-height:1.4;margin-top:10px}
+  .fx-go{font-size:16px;margin-top:10px;border-bottom-width:2px}
+  body.tidy .scrap::after{font-size:18px;right:9px;bottom:6px}
 
   .work{padding:34px var(--pad) 26px}
   .eyebrow{font-size:13px}
@@ -353,27 +368,35 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     <div class="board" id="board">
       <article class="scrap jit c-w" data-fx=".03" data-fy=".10" data-rot="-6" data-z="3">
         <div class="lb">Launching</div><h3 class="ti">Launch day is coming</h3><p class="de">Everything is due at once and nobody wrote the plan down.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">A simple launch plan: what happens when, who owns it and what to skip.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
       <article class="scrap jit c-y" data-fx=".29" data-fy=".51" data-rot="4" data-z="5">
         <div class="lb">Starting out</div><h3 class="ti">Where do I even start?</h3><p class="de">Brand-new business, a hundred open tabs, no first step.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">We list it all, pick the three things that matter this month and start there.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
       <article class="scrap jit c-b" data-fx=".58" data-fy=".05" data-rot="-3" data-z="4">
         <div class="lb">Stuck</div><h3 class="ti">Stuck and not sure why</h3><p class="de">Something stopped working and nobody can say why.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">I dig through your numbers, site and customers to find what changed, then we fix that first.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
       <article class="scrap jit c-w" data-fx=".85" data-fy=".59" data-rot="7" data-z="6">
         <div class="lb">Website</div><h3 class="ti">Visitors, but no sales</h3><p class="de">People visit the site, look around and quietly leave.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">I audit the site like a first-time buyer and fix what makes people leave.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
       <article class="scrap jit c-b" data-fx=".07" data-fy=".86" data-rot="5" data-z="7">
         <div class="lb">Web design</div><h3 class="ti">The site is stuck in 2014</h3><p class="de">Customers can't find you online, or what they find looks old and breaks on phones.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">A fast, modern site that looks great on phones and makes it easy to contact you.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
       <article class="scrap jit c-y" data-fx=".97" data-fy=".03" data-rot="-5" data-z="2">
         <div class="lb">Brand</div><h3 class="ti">The brand looks scrappy</h3><p class="de">The product is great. The site and brand don't show it.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">We tighten the message, look and voice so the brand matches what you sell.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
       <article class="scrap jit c-w" data-fx=".76" data-fy="1" data-rot="-6" data-z="7">
         <div class="lb">Copy</div><h3 class="ti">The words aren't working</h3><p class="de">You know what you do. Your website, emails and ads just don't say it clearly.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">I rewrite your site, emails and ads in your voice so people get it and buy.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
       <article class="scrap jit c-k" data-fx=".47" data-fy="1" data-rot="-8" data-z="8">
         <div class="lb">Focus</div><h3 class="ti">Too many ideas</h3><p class="de">Every idea feels urgent. Nothing actually gets finished.</p>
+        <div class="fx" aria-live="polite"><p class="fx-k">How I'd fix it</p><p class="fx-de">Every idea goes on the table. We rank them, pick one and finish it first.</p><a class="fx-go" href="#contact">Fix mine &rarr;</a></div>
       </article>
     </div>
   </section>
@@ -598,7 +621,12 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     tidyBtn.setAttribute("aria-pressed", tidy ? "true" : "false");
     var isPhone = window.matchMedia("(max-width:599px)").matches;
     if (!tidy) board.scrollLeft = 0;
-    hint.textContent = tidy ? (isPhone ? "Sorted. Swipe the notes." : "Sorted. Here's how I fix them.") : (isPhone ? "Tap to sort the desk." : "Click to sort the desk.");
+    hint.textContent = tidy ? (isPhone ? "Sorted. Tap a note to flip it." : "Sorted. Click a note to see how I'd fix it.") : (isPhone ? "Tap to sort the desk." : "Click to sort the desk.");
+    scraps.forEach(function (el) {
+      el.classList.remove("fixing");
+      if (tidy) { el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); el.setAttribute("aria-pressed", "false"); }
+      else { el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-pressed"); }
+    });
     stamp.textContent = tidy ? "Controlled" : "Chaos";
     scribble.setAttribute("d", tidy ? "M4 14 L 326 14" : "M4 18 C 90 4 160 26 240 12 S 300 22 326 8");
     layout();
@@ -616,6 +644,28 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   if (mq.addEventListener) mq.addEventListener("change", function () { placeTidy(); layout(); });
 
   tidyBtn.addEventListener("click", function () { setTidy(!tidy); });
+
+  /* tidy mode: flip a note to see how I'd fix it */
+  function flipNote(el) {
+    var on = !el.classList.contains("fixing");
+    function swap() { el.classList.toggle("fixing", on); el.setAttribute("aria-pressed", on ? "true" : "false"); }
+    if (reduce || !el.animate) { swap(); return; }
+    var a = el.animate([{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(90deg)" }], { duration: 170, easing: "ease-in" });
+    a.onfinish = function () {
+      swap();
+      el.animate([{ transform: "perspective(900px) rotateY(-90deg)" }, { transform: "perspective(900px) rotateY(0deg)" }], { duration: 200, easing: "ease-out" });
+    };
+  }
+  scraps.forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      if (!tidy || (e.target.closest && e.target.closest(".fx-go"))) return;
+      flipNote(el);
+    });
+    el.addEventListener("keydown", function (e) {
+      if (!tidy || e.target !== el) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipNote(el); }
+    });
+  });
   layout();
   requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("ready"); }); });
   var rt;
