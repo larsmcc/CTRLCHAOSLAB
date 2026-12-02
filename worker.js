@@ -50,7 +50,7 @@ export default {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Controlled Chaos website <hello@ctrlchaoslab.com>",
+        from: "Controlled Chaos Lab website <hello@ctrlchaoslab.com>",
         to: [env.MAIL_TO],
         reply_to: email,
         subject: "New message from " + (name || email) + " (ctrlchaoslab.com)",
